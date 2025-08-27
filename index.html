@@ -3,30 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReadFic - อ่านแฟนฟิคและนิยายออนไลน์</title>
+  <title>ReadFic - เว็บไซต์อ่านแฟนฟิคและนิยาย</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai&display=swap" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Noto Sans Thai', sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #f8f8f8;
+      background-color: #f4f4f4;
       color: #333;
     }
 
     header {
-      background-color: #ffffff;
-      padding: 15px 30px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      background-color: #fff;
+      padding: 15px 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 999;
     }
 
     .logo {
       font-size: 24px;
       font-weight: bold;
-      color: #4a4a4a;
+      color: #e17055;
     }
 
     nav {
@@ -46,14 +50,24 @@
 
     .container {
       max-width: 1100px;
-      margin: 30px auto;
-      padding: 0 20px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section h2 {
+      border-left: 5px solid #e17055;
+      padding-left: 10px;
+      margin-bottom: 20px;
+      color: #333;
     }
 
     .search-box {
+      text-align: center;
       margin-bottom: 30px;
-      display: flex;
-      justify-content: center;
     }
 
     .search-box input {
@@ -72,24 +86,9 @@
       cursor: pointer;
     }
 
-    .search-box button:hover {
-      background-color: #d35400;
-    }
-
-    .section {
-      margin-bottom: 40px;
-    }
-
-    .section h2 {
-      border-left: 5px solid #e17055;
-      padding-left: 10px;
-      margin-bottom: 20px;
-      color: #333;
-    }
-
     .story-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 20px;
     }
 
@@ -106,7 +105,7 @@
     }
 
     .story-card h3 {
-      margin: 0 0 10px;
+      margin-top: 0;
       font-size: 18px;
     }
 
@@ -115,13 +114,41 @@
       color: #666;
     }
 
+    .tags {
+      font-size: 12px;
+      background-color: #ffe8d6;
+      color: #d35400;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    form input, form button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    form button {
+      background-color: #e17055;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    form button:hover {
+      background-color: #d35400;
+    }
+
     footer {
-      background-color: #f1f1f1;
       text-align: center;
       padding: 20px;
-      margin-top: 40px;
+      background-color: #f1f1f1;
       font-size: 14px;
-      color: #777;
+      color: #666;
     }
 
     @media screen and (max-width: 600px) {
@@ -136,60 +163,88 @@
   <header>
     <div class="logo">📖 ReadFic</div>
     <nav>
-      <a href="#">หน้าหลัก</a>
-      <a href="#">หมวดหมู่</a>
-      <a href="#">นิยายแนะนำ</a>
-      <a href="#">ค้นหา</a>
-      <a href="#">เข้าสู่ระบบ</a>
-      <a href="#">สมัครสมาชิก</a>
+      <a href="#home">หน้าหลัก</a>
+      <a href="#categories">หมวดหมู่</a>
+      <a href="#recommended">นิยายแนะนำ</a>
+      <a href="#latest">มาใหม่</a>
+      <a href="#login">เข้าสู่ระบบ</a>
+      <a href="#register">สมัครสมาชิก</a>
     </nav>
   </header>
 
   <div class="container">
 
-    <div class="search-box">
+    <!-- 🔍 ค้นหา -->
+    <div class="section search-box" id="home">
       <input type="text" placeholder="ค้นหาชื่อเรื่องหรือนักเขียน...">
       <button>ค้นหา</button>
     </div>
 
-    <div class="section">
-      <h2>📚 นิยายแนะนำ</h2>
+    <!-- 🗂 หมวดหมู่ -->
+    <div class="section" id="categories">
+      <h2>📁 หมวดหมู่</h2>
+      <ul>
+        <li>• แฟนตาซี</li>
+        <li>• ดราม่า</li>
+        <li>• โรแมนติก</li>
+        <li>• วาย (BL)</li>
+        <li>• นิยายจีน</li>
+        <li>• สืบสวน</li>
+      </ul>
+    </div>
+
+    <!-- 📚 นิยายแนะนำ -->
+    <div class="section" id="recommended">
+      <h2>🌟 นิยายแนะนำ</h2>
       <div class="story-grid">
         <div class="story-card">
           <h3>ฟิควายรักในรอยแค้น</h3>
           <p>โดย: ผู้แต่ง A</p>
           <p>เมื่ออดีตและความแค้นกลายเป็นจุดเริ่มต้นของความรัก</p>
+          <span class="tags">#ดราม่า #วาย</span>
         </div>
         <div class="story-card">
           <h3>รักลับๆของรุ่นพี่</h3>
           <p>โดย: ผู้แต่ง B</p>
-          <p>นิยายโรแมนติกในรั้วมหาวิทยาลัย ที่ไม่ควรพลาด</p>
+          <p>โรแมนติกสดใสในรั้วมหาวิทยาลัย</p>
+          <span class="tags">#โรแมนติก</span>
         </div>
-        <!-- เพิ่มเรื่องอื่นๆ ได้ตามต้องการ -->
       </div>
     </div>
 
-    <div class="section">
-      <h2>🔥 นิยายมาใหม่</h2>
+    <!-- 🆕 นิยายมาใหม่ -->
+    <div class="section" id="latest">
+      <h2>🆕 นิยายมาใหม่</h2>
       <div class="story-grid">
         <div class="story-card">
           <h3>เงาใจในคืนหนาว</h3>
           <p>โดย: ผู้แต่ง C</p>
-          <p>ความลับที่ถูกฝังไว้ในคืนที่หิมะโปรยปราย</p>
+          <p>ความลับที่ถูกฝังไว้ในคืนหิมะตก</p>
+          <span class="tags">#ลึกลับ #ดราม่า</span>
         </div>
         <div class="story-card">
           <h3>สายลมแห่งโชคชะตา</h3>
           <p>โดย: ผู้แต่ง D</p>
-          <p>โลกแฟนตาซีและการผจญภัยของเด็กหนุ่มธรรมดา</p>
+          <p>โลกแฟนตาซีและการผจญภัย</p>
+          <span class="tags">#แฟนตาซี</span>
         </div>
       </div>
     </div>
 
-  </div>
+    <!-- 👤 โปรไฟล์ผู้ใช้ -->
+    <div class="section" id="profile">
+      <h2>👤 โปรไฟล์ผู้ใช้</h2>
+      <p><strong>ชื่อผู้ใช้:</strong> reader123</p>
+      <p><strong>อีเมล:</strong> reader@example.com</p>
+      <p><strong>ชั้นหนังสือ:</strong> นิยายที่ติดตามอยู่ 3 เรื่อง</p>
+    </div>
 
-  <footer>
-    &copy; 2025 ReadFic — เว็บไซต์สำหรับอ่านแฟนฟิคและนิยายออนไลน์ | ติดต่อเรา: readfic@example.com
-  </footer>
-
-</body>
-</html>
+    <!-- 📄 รายละเอียดนิยาย -->
+    <div class="section" id="story-detail">
+      <h2>📄 รายละเอียดนิยาย</h2>
+      <h3>ชื่อเรื่อง: ฟิควายรักในรอยแค้น</h3>
+      <p><strong>ผู้แต่ง:</strong> ผู้แต่ง A</p>
+      <p><strong>หมวดหมู่:</strong> ดราม่า, วาย</p>
+      <p><strong>เรื่องย่อ:</strong> เมื่ออดีตอันเจ็บปวดของทั้งสองคนถูกเปิดเผย ความแค้นจะกลายเป็นรักได้หรือไม่?</p>
+      <button>📖 อ่านตอนที่ 1</button>
+      <button>⭐ เพิ่มเข้าชั้นหนังสือ</button
